@@ -13,7 +13,7 @@ To test if the share is up, try connecting to it from another Windows machine us
 
 Assuming the share is up, the next step you can try is to try to temporarily connect to your server (either the host with your data directories, or your IFCB) and list the shares.
 
-For example, if your server is named `myserver.wherever.edu` and the username to use to connect to it is `ifcbuser`, run this command:
+For example, if your server is named `myserver.wherever.edu` and the username to use to connect to it is `ifcbuser`, run this command while logged into the dashboard virtual machine:
 
 ```
 smbclient -L myserver.wherever.edu -Uifcbuser
