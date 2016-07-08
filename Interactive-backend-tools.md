@@ -1,8 +1,8 @@
-Share configuration: initial setup
+Share configuration: how to connect to shares or reconfigure existing shares (e.g., to change password)
 
 [![IFCB dashboard share configuration](https://img.youtube.com/vi/zhzmcZonu5A/0.jpg)](https://www.youtube.com/watch?v=zhzmcZonu5A)
 
-Share configuration: if you used previous method
+Share configuration: if you had set up shares before the share configuration tool was released
 
 [![IFCB dashboard share configuration existing shares](https://img.youtube.com/vi/L8bC08DtJ8I/0.jpg)](https://www.youtube.com/watch?v=L8bC08DtJ8I)
 
