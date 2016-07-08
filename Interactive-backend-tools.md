@@ -8,6 +8,8 @@ To configure shares, log into the dashboard virtual machine and run `ifcb-share-
 
 > Note: when you enter the server name, username and password, do not use the example ones from the video; use the name of your computer that the share is on, and the username and password required to connect to it.
 
+To indicate that you want to access a share on another computer (such as the one that the virtual machine is running on), select "Computer". If you are trying to mount an IFCB's data drive (not recommended unless you know how to configure acquisition code), select "IFCB".
+
 [![IFCB dashboard share configuration](https://img.youtube.com/vi/zhzmcZonu5A/0.jpg)](https://www.youtube.com/watch?v=zhzmcZonu5A)
 
 ## Share configuration: if you had set up shares before the share configuration tool was released
