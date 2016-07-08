@@ -2,23 +2,27 @@ The following videos show how to use interactive tools to perform backend mainte
 
 To view a video, click on the image.
 
-Share configuration: how to connect to shares or reconfigure existing shares (e.g., to change password)
+# Share configuration: how to connect to shares or reconfigure existing shares (e.g., to change password)
 
 To configure shares, log into the dashboard virtual machine and run `ifcb-share-config`
 
 [![IFCB dashboard share configuration](https://img.youtube.com/vi/zhzmcZonu5A/0.jpg)](https://www.youtube.com/watch?v=zhzmcZonu5A)
 
-Share configuration: if you had set up shares before the share configuration tool was released
+# Share configuration: if you had set up shares before the share configuration tool was released
 
 This is what `ifcb-share-config` will do if you had set up shares previously without using the tool. You can keep your old share configurations and then use the config tool later to modify them.
 
 [![IFCB dashboard share configuration existing shares](https://img.youtube.com/vi/L8bC08DtJ8I/0.jpg)](https://www.youtube.com/watch?v=L8bC08DtJ8I)
 
-Password reset tool
+# Password reset tool
+
+Log into the dashboard virtual machine and run `ifcb-reset-password`
 
 [![IFCB dashboard password reset tool](https://img.youtube.com/vi/rmCRmXSHaCE/0.jpg)](https://www.youtube.com/watch?v=rmCRmXSHaCE)
 
-Dashboard restart tool
+# Dashboard restart tool
+
+Log into the dashboard virtual machine and run `ifcb-dashboard-restart`
 
 [![IFCB dashboard restart tool](https://img.youtube.com/vi/KPnwv579fd8/0.jpg)](https://www.youtube.com/watch?v=KPnwv579fd8)
 
