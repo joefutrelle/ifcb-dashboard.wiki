@@ -1,3 +1,7 @@
+The following videos show how to use interactive tools to perform backend maintenance that cannot be done using the dashboard web interface. These operations include restarting the dashboard, resetting the administrator password, and configuring data shares.
+
+To view a video, click on the image.
+
 Share configuration: how to connect to shares or reconfigure existing shares (e.g., to change password)
 
 [![IFCB dashboard share configuration](https://img.youtube.com/vi/zhzmcZonu5A/0.jpg)](https://www.youtube.com/watch?v=zhzmcZonu5A)
