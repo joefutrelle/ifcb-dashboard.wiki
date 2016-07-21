@@ -4,40 +4,28 @@ The IFCB dashboard can copy data from your instrument to your specified data dir
 
 ### Set up access to your IFCB's data directory
 
-To accomplish acquisition, your IFCB's data share first needs to be mounted on your dashboard server (under Windows, this is the virtual machine you set up as described in [[Installation]]).
+To connect to your IFCB's data directory, use the share configuration tool described in [[Interactive backend tools]]. On the screen where you can select "Computer" or "IFCB", select "IFCB".
 
-The procedure for mounting an IFCB data share on the virtual machine is the same as the procedure for mounting your data directory (as described in [[Installation]]). Create a mount point directory on your virtual machine and add an entry to `/etc/fstab` with the share path and any authentication information.
+By default, the share configuration tool makes and IFCB's data directory available at `/mnt/ifcb` on your virtual machine. There's usually no reason to change this.
 
-For example if you want to mount your instrument at `/mnt/live`, run this command:
-
-```
-sudo mkdir /mnt/live
-```
-
-Continuing this example, if your IFCB has the IP address 192.168.1.5 and the username and password to connect to it is `ifcbuser`/`phyto`, enter the following command:
+Once you've completed the configuration, check to make sure that it worked by running the command below, which should show you a list of data files (if your IFCB has collected any data):
 
 ```
-echo "//192.168.1.5/data /mnt/live cifs username=ifcbuser,password=phyto 0 0" \
-| sudo tee -a /etc/fstab
+ls /mnt/ifcb
 ```
 
-Now mount the data directory:
+If this does not work, there are two possible problems:
 
-```
-sudo mount /mnt/live
-```
+1. The IFCB is not accessible over the network
+1. The share configuration on the dashboard is incorrect
 
-And check to make sure that it worked by running the command below, which should show you a list of data files (if your IFCB has collected any data):
+To check that your IFCB's share is accessible over the network, try connecting to it using Windows Explorer on your computer; if that works, that is not the problem.
 
-```
-ls /mnt/live
-```
-
-If this does not work, see [[Troubleshooting]] to debug your share and mount point.
+To make sure your configuration is correct, re-run the share configuration tool, select "IFCB" again, and re-enter your share information.
 
 ### Configure the dashboard for your instrument
 
-In the dashboard, open the administration interface (as described in [[Installation]]), navigate to "Instruments", and click on "Add New Instrument". Give it a short name with no spaces or unusual characters, and enter the pathname of the IFCB's data directory mount point that you set up above. Finally, select the time series that you want to add your IFCB's data to, and click "Save".
+In the dashboard, open the administration interface (as described in [[Installation]]), navigate to "Instruments", and click on "Add New Instrument". Give it a short name with no spaces or unusual characters, and enter the pathname of the IFCB's data directory mount point that you set up above (which defaults to `/mnt/ifcb`). Finally, select the time series that you want to add your IFCB's data to, and click "Save".
 
 ![add_instrument](https://cloud.githubusercontent.com/assets/2365298/10107610/3c9a8db2-638a-11e5-9397-5b876472c98f.png)
 
