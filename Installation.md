@@ -81,38 +81,9 @@ You will see a "blank" dashboard.
 
 ## Connect your data directory
 
-Now you need to give the virtual machine access to your data. The following uses a share called `\\myserver.whatever.edu\ifcbdata` as an example. You should use your real data server's name and share name.
+To connect your dashboard to IFCB data, it is recommended to serve that data from a Windows share. If you do this you can use the share configuration tool described in [[Interactive backend tools]] to choose what share to connect to, and what the pathname of that share will be on the virtual machine. That latter pathname is what you will use when configuring your time series on the dashboard.
 
-At the Git Shell prompt, enter this command to log in to your virtual machine.
-
-```
-vagrant ssh
-```
-
-You will see a Linux prompt. Now you need to create a directory that will be used as the path to your share. In this example I'm calling it `/mnt/ifcb`. This kind of directory is known as a "mount point".
-
-```
-sudo mkdir /mnt/ifcb
-```
-
-Now you need to modify the `/etc/fstab` file to contain a description of how to map your Windows share to the mount point. Here you will need the appropriate username and password for your Windows share. In the following example the username is `ifcbuser` and the password is `planktonarecool`.
-
-```
-echo "//myserver.whatever.edu/ifcbdata /mnt/ifcb cifs username=ifcbuser,password=planktonarecool 0 0" \
-| sudo tee -a /etc/fstab
-```
-
-Now mount the share:
-
-```
-sudo mount /mnt/ifcb
-```
-
-You should be able to see the contents of the share using this command:
-
-```
-ls /mnt/ifcb
-```
+When you use that tool, the default pathname is `/mnt/ifcb_data`; there is usually no reason to use a non-default path.
 
 Your data will not yet appear in the dashboard; first you may want to adjust your URL settings to allow non-local access to the dashboard.
 
@@ -156,17 +127,13 @@ On the users tab you can also create and modify users, and grant/revoke administ
 
 ### Recovering from a forgotten password or lost administrative access
 
-If you forget your password, or you accidentally revoke administrative privileges from all users, or you delete all users, you can use the password reset tool provided. On the virtual machine, run the following command:
-
-```
-cd /vagrant; bash password_reset.sh
-```
-
-which will create the default administrative user and set the password to a random string that will be shown on the command line. Log in to the dashboard as that user ("admin@whoi.edu"), navigate to "Admin", and change the password, then set up any other users that you would like.
+If you forget your password, or you accidentally revoke administrative privileges from all users, or you delete all users, you can use the password reset tool described in [[Interactive backend tools]]. This tool will allow you to change the password of an existing user, or will allow you to create a new user with administrative privileges and set their password.
 
 ## Accession
 
-On the administration page, navigate to "Time Series" and click on "Add Another Time Series". Give your time series a short name (no spaces) and a brief description, and set "enabled" to "true". Next, fill in the empty path entry with the path `/mnt/ifcb` (or appropriate subdirectory if your data is in a subdirectory). Make sure that default setting of "raw" is selected under the path. The correct directory to add is either one that contains data files, or one that contains a subdirectory for each year that has data.
+On the administration page, navigate to "Time Series" and click on "Add Another Time Series". Give your time series a short name (no spaces) and a brief description, and set "enabled" to "true". Next, fill in the empty path entry with the path `/mnt/ifcb_data` (or appropriate subdirectory if your data is in a subdirectory). Make sure that default setting of "raw" is selected under the path. The correct directory to add is either one that contains data files, or one that contains a subdirectory for each year that has data.
+
+> If you used a pathname other than the default `/mnt/ifcb_data` when you connected to the share, use that pathname instead.
 
 Click the blue "Save" button (not the "Add Another Path" button). Then click the "Check paths" button. You should receive a message indicating that data has been found at the path you specified. If you see a message that data is not found, you have either set the path wrong or there is a problem accessing your data share.
 
@@ -180,8 +147,8 @@ Once "Check paths" succeeds, click "Accede". Navigate back to the time series by
 
 If you are having trouble with accession, check that all the following are set up correctly:
 
-* Your data directory share is mounted on your virtual machine (e.g., at /mnt/ifcb) and on the virtual machine, you can list the files on your mount point (e.g., with "ls /mnt/ifcb") and see something (rather than nothing)
-* Your time series configuration on the dashboard Admin page has a "raw" path that is set to your mount point (e.g., /mnt/ifcb followed by the appropriate subdirectory on your share)
+* Your data directory share is mounted on your virtual machine (e.g., at /mnt/ifcb_data) and on the virtual machine, you can list the files on your mount point (e.g., with "ls /mnt/ifcb_data") and see something (rather than nothing)
+* Your time series configuration on the dashboard Admin page has a "raw" path that is set to your mount point (e.g., /mnt/ifcb_data followed by the appropriate subdirectory on your share)
 * Clicking "Check paths" on your time series does not generate a warning about not being able to find data
 * You have clicked "Accede"
 * You have waited at least 30 seconds and have reloaded the dashboard in your browser
