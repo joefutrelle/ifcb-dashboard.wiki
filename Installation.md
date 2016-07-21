@@ -77,6 +77,8 @@ You will see a "blank" dashboard.
 
 ![blank_dashboard_small](https://cloud.githubusercontent.com/assets/2365298/9886208/0f9bb708-5bb7-11e5-8f68-52f543058aa2.png)
 
+> Do not attempt to re-provision your virtual machine using Vagrant. If you think provisioning has failed, use "vagrant destroy" followed by "vagrant up" to re-create your virtual machine.
+
 ## Connect your data directory
 
 Now you need to give the virtual machine access to your data. The following uses a share called `\\myserver.whatever.edu\ifcbdata` as an example. You should use your real data server's name and share name.
