@@ -1,12 +1,12 @@
 ## Overview
 
-This guide covers installation of the IFCB dashboard on Windows 7. These instructions have not been tested under Windows 8 or Windows 10, but they will probably work in Windows 8. (Windows 10 is not supported yet by some of the supporting software packages).
+This guide covers installation of the IFCB dashboard on Windows 7 or 10.
 
 ## Pre-install checklist
 
 * Your Windows machine has internet access
 * Your Windows machine has virtualization enabled in the BIOS
-* Your Windows machine is running 64-bit Windows 7 (see note below if you are running 32-bit)
+* Your Windows machine is running 64-bit Windows 7 or 10 (see note below if you are running 32-bit)
 * You have Administrator permissions and are able to install software on your Windows machine
 * You have at least 2GB of free RAM (see note below)
 * You can safely reboot your machine without losing access to it
@@ -16,7 +16,7 @@ This guide covers installation of the IFCB dashboard on Windows 7. These instruc
 
 > Note: the default RAM usage of the dashboard is 2GB. It will likely work fine with less RAM (which is configured in `Vagrantfile`), but that has not been extensively tested.
 
-> Note: not all dashboard features work with Internet Explorer and because of limited funds for development we cannot support it. To use all of the dashboard's web interface, you will need to use an alternate browser such as Firefox or Chrome. The browser we test with is Firefox for Windows.
+> Note: not all dashboard features work with Internet Explorer and because of limited support for development we cannot support it. To use all of the dashboard's web interface, you will need to use an alternate browser such as Firefox or Chrome. The browser we test with is Firefox for Windows.
 
 ## Install required software packages
 
