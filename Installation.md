@@ -83,12 +83,12 @@ You will see a "blank" dashboard.
 
 To connect your dashboard to IFCB data, you have two options:
 
-1. Store your data in a folder in the `ifcb-dashboard` directory, and
-1. Store your data in a Windows share
+1. Store your data in a folder in the `ifcb-dashboard` folder, and
+1. Serve your data from a Windows share
 
 If you are installing the dashboard on a seagoing laptop, it is recommended to use the first option. If you are installing the dashboard on an onshore server, it is recommended to serve the data from a Windows share. 
 
-### Option 1: store your data from the ifcb-dashboard directory
+### Option 1: store your data in the ifcb-dashboard folder
 
 To use this option, store your data in a folder that is at or underneath the `ifcb-dashboard` folder where you made the GitHub clone. For example, if you cloned `ifcb-dashboard` at `C:\Documents\GitHub\ifcb-dashboard`, and your data folder is called "data", move your folder to `ifcb-dashboard` so the resulting path is `C:\Documents\GitHub\ifcb-dashboard\data`.
 
