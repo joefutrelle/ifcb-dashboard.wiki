@@ -88,13 +88,13 @@ To connect your dashboard to IFCB data, you have two options:
 
 If you are installing the dashboard on a seagoing laptop, it is recommended to use the first option. If you are installing the dashboard on an onshore server, it is recommended to serve the data from a Windows share. 
 
-### Serving your data from the ifcb-dashboard directory
+### Option 1: store your data from the ifcb-dashboard directory
 
 To use this option, store your data in a folder that is at or underneath the `ifcb-dashboard` folder where you made the GitHub clone. For example, if you cloned `ifcb-dashboard` at `C:\Documents\GitHub\ifcb-dashboard`, and your data folder is called "data", move your folder to `ifcb-dashboard` so the resulting path is `C:\Documents\GitHub\ifcb-dashboard\data`.
 
 When you use this option, the pathname you will use in when configuring your time series on the dashboard will start with `/vagrant` and end with your folder name or the path of your folder underneath `ifcb-dashboard`. If you created a folder called `data` underneath `ifcb-dashboard`, the pathname will be `/vagrant/data`. If you created a folder called `my_datasets` containing a data folder called `dataset1`, the pathname will be `/vagrant/my_datasets/dataset1`, etc.
 
-### Serving the data from a Windows share
+### Option 2: serve your data from a Windows share
 
 If you are serving your data from a Windows share, you can use the share configuration tool described in [[Interactive backend tools]] to choose what share to connect to, and what the pathname of that share will be on the virtual machine. That latter pathname is what you will use when configuring your time series on the dashboard.
 
