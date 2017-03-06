@@ -81,7 +81,22 @@ You will see a "blank" dashboard.
 
 ## Connect your data directory
 
-To connect your dashboard to IFCB data, it is recommended to serve that data from a Windows share. If you do this you can use the share configuration tool described in [[Interactive backend tools]] to choose what share to connect to, and what the pathname of that share will be on the virtual machine. That latter pathname is what you will use when configuring your time series on the dashboard.
+To connect your dashboard to IFCB data, you have two options:
+
+1. Store your data in a folder in the `ifcb-dashboard` directory, and
+1. Store your data in a Windows share
+
+If you are installing the dashboard on a seagoing laptop, it is recommended to use the first option. If you are installing the dashboard on an onshore server, it is recommended to serve the data from a Windows share. 
+
+### Serving your data from the ifcb-dashboard directory
+
+To use this option, store your data in a folder that is at or underneath the `ifcb-dashboard` folder where you made the GitHub clone. For example, if you cloned `ifcb-dashboard` at `C:\Documents\GitHub\ifcb-dashboard`, and your data folder is called "data", move your folder to `ifcb-dashboard` so the resulting path is `C:\Documents\GitHub\ifcb-dashboard\data`.
+
+When you use this option, the pathname you will use in when configuring your time series on the dashboard will start with `/vagrant` and end with your folder name or the path of your folder underneath `ifcb-dashboard`. If you created a folder called `data` underneath `ifcb-dashboard`, the pathname will be `/vagrant/data`. If you created a folder called `my_datasets` containing a data folder called `dataset1`, the pathname will be `/vagrant/my_datasets/dataset1`, etc.
+
+### Serving the data from a Windows share
+
+If you are serving your data from a Windows share, you can use the share configuration tool described in [[Interactive backend tools]] to choose what share to connect to, and what the pathname of that share will be on the virtual machine. That latter pathname is what you will use when configuring your time series on the dashboard.
 
 When you use that tool, the default pathname is `/mnt/ifcb_data`; there is usually no reason to use a non-default path.
 
@@ -131,9 +146,11 @@ If you forget your password, or you accidentally revoke administrative privilege
 
 ## Accession
 
-On the administration page, navigate to "Time Series" and click on "Add Another Time Series". Give your time series a short name (no spaces) and a brief description, and set "enabled" to "true". Next, fill in the empty path entry with the path `/mnt/ifcb_data` (or appropriate subdirectory if your data is in a subdirectory). Make sure that default setting of "raw" is selected under the path. The correct directory to add is either one that contains data files, or one that contains a subdirectory for each year that has data.
+On the administration page, navigate to "Time Series" and click on "Add Another Time Series". Give your time series a short name (no spaces) and a brief description, and set "enabled" to "true". Next, fill in the empty path entry with the path `/mnt/ifcb_data` (or `/vagrant/data` if you created a `data` folder in the `ifcb-dashboard` directory). Make sure that default setting of "raw" is selected under the path. The correct directory to add is either one that contains data files, or one that contains a subdirectory for each year that has data.
 
-> If you used a pathname other than the default `/mnt/ifcb_data` when you connected to the share, use that pathname instead.
+> If you are using a share and used a pathname other than the default `/mnt/ifcb_data` when you connected to the share, use that pathname instead.
+
+> If you are storing your data in the `ifcb-dashboard` folder, use the `/vagrant`-based pathname of your data folder (e.g., `/vagrant/data`). See "Connect your data directory" for details on this method.
 
 Click the blue "Save" button (not the "Add Another Path" button). Then click the "Check paths" button. You should receive a message indicating that data has been found at the path you specified. If you see a message that data is not found, you have either set the path wrong or there is a problem accessing your data share.
 
