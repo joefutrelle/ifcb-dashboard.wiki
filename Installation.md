@@ -1,6 +1,6 @@
 ## Overview
 
-This guide covers installation of the IFCB dashboard on Windows 7 or 10.
+This guide covers installation of the IFCB dashboard on Windows 7 or 10. Windows 10 is recommended.
 
 ## Pre-install checklist
 
