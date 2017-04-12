@@ -8,7 +8,7 @@ When a new release is available, we will post a notice to the [IFCB users Google
 
 ## How to update code
 
-Once you've decided to update your dashboard code, the process is easy. Open the Git Shell and change directories to your `ifcb-dashboard` directory:
+Once you've decided to update your dashboard code, the process is easy. Open Git Bash and change directories to your `ifcb-dashboard` directory:
 
 ```
 cd ifcb-dashboard
