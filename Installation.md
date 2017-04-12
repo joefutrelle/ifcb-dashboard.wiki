@@ -26,19 +26,24 @@ https://www.virtualbox.org/wiki/Downloads
 
 The VirtualBox installation will temporarily interrupt network connections to and from your Windows machine. You may be prompted to accept the installation of network drivers; these are necessary for Windows to communicate with virtual machines, so accept them.
 
-Install Github for Windows:
+Install Git for Windows:
 
-https://windows.github.com/
+https://git-for-windows.github.io/
 
 Install Vagrant for Windows. This will require a reboot.
 
 https://www.vagrantup.com/downloads.html
 
-Open the Git Shell. You should see a prompt and you should be in a sub-directory of your Documents directory called "GitHub".
+Open "Git Bash". You should see a prompt. Type
+
+```
+cd
+cd Documents
+```
 
 ## Get the code
 
-In the Git Shell, clone the ifcb-dashboard repository using this command:
+In Git Bash, clone the ifcb-dashboard repository using this command:
 
 ```
 git clone https://github.com/joefutrelle/ifcb-dashboard.git
@@ -90,7 +95,7 @@ If you are installing the dashboard on a seagoing laptop, it is recommended to u
 
 ### Option 1: store your data in the ifcb-dashboard folder
 
-To use this option, store your data in a folder that is at or underneath the `ifcb-dashboard` folder where you made the GitHub clone. For example, if you cloned `ifcb-dashboard` at `C:\Documents\GitHub\ifcb-dashboard`, and your data folder is called "data", move your folder to `ifcb-dashboard` so the resulting path is `C:\Documents\GitHub\ifcb-dashboard\data`.
+To use this option, store your data in a folder that is at or underneath the `ifcb-dashboard` folder where you made the GitHub clone. For example, if you cloned `ifcb-dashboard` at `C:\Documents\ifcb-dashboard`, and your data folder is called "data", move your folder to `ifcb-dashboard` so the resulting path is `C:\Documents\ifcb-dashboard\data`.
 
 When you use this option, the pathname you will use in when configuring your time series on the dashboard will start with `/vagrant` and end with your folder name or the path of your folder underneath `ifcb-dashboard`. If you created a folder called `data` underneath `ifcb-dashboard`, the pathname will be `/vagrant/data`. If you created a folder called `my_datasets` containing a data folder called `dataset1`, the pathname will be `/vagrant/my_datasets/dataset1`, etc.
 
@@ -170,7 +175,7 @@ If you are having trouble with accession, check that all the following are set u
 * You have clicked "Accede"
 * You have waited at least 30 seconds and have reloaded the dashboard in your browser
 
-If all of these are taken care of, the next simplest course of action is to reboot your virtual machine. In the Git Shell, in your `ifcb-dashboard` directory, run the following commands:
+If all of these are taken care of, the next simplest course of action is to reboot your virtual machine. In Git Bash, in your `ifcb-dashboard` directory, run the following commands:
 
 ```
 vagrant halt
