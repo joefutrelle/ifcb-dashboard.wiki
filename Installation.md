@@ -30,6 +30,10 @@ Install Git for Windows:
 
 https://git-for-windows.github.io/
 
+When installing Git for Windows, accept all defaults except for this one, which you should set to "checkout as-is, commit unix-style endings":
+
+![virtualbox_win10_12_04_2017_12_07_47](https://cloud.githubusercontent.com/assets/2365298/24968201/875db2ea-1f7a-11e7-812d-aba66e25375e.png)
+
 Install Vagrant for Windows. This will require a reboot.
 
 https://www.vagrantup.com/downloads.html
