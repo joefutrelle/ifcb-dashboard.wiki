@@ -4,7 +4,7 @@ To view a video, click on the image.
 
 ## Share configuration: how to connect to shares or reconfigure existing shares (e.g., if your share's password changes)
 
-To configure shares, log into the dashboard virtual machine and run `ifcb-share-config`.
+To configure shares, log into the dashboard virtual machine (using "`vagrant ssh`") and run `ifcb-share-config`.
 
 > Note: when you enter the server name, username and password, do not use the example ones from the video; use the name of your computer that the share is on, and the username and password required to connect to it.
 
